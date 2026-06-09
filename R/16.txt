@@ -1,0 +1,37 @@
+16. Merge Data Frames
+(i) Merge using Exam No
+student1 <- data.frame(
+ ExamNo=c(1,2,3),
+ Name=c("A","B","C")
+)
+
+student2 <- data.frame(
+ ExamNo=c(1,2,3),
+ S1=c(70,80,90),
+ S2=c(75,85,95),
+ S3=c(65,75,85),
+ S4=c(70,80,90),
+ S5=c(60,70,80)
+)
+
+merge(student1,student2,by="ExamNo")
+(ii) Merge using Exam No and Name
+student1 <- data.frame(
+ ExamNo=c(1,2,3),
+ Name=c("A","B","C"),
+ Class=c("TY","SY","FY")
+)
+
+student2 <- data.frame(
+ ExamNo=c(1,2,3),
+ Name=c("A","B","C"),
+ S1=c(70,80,90),
+ S2=c(75,85,95),
+ S3=c(65,75,85),
+ S4=c(70,80,90),
+ S5=c(60,70,80)
+)
+
+merge(student1,
+      student2,
+      by=c("ExamNo","Name"))

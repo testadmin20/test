@@ -1,0 +1,39 @@
+15. Data Manipulation using subset()
+(i) Student Information
+student <- data.frame(
+ RollNo=c(1,2,3,4,5),
+ Name=c("A","B","C","D","E"),
+ Percentage=c(35,50,58,67,80)
+)
+
+failed <- subset(student, Percentage<40)
+
+pass <- subset(student, Percentage>=40)
+
+secondclass <- subset(student,
+                      Percentage>=50 &
+                      Percentage<60)
+
+firstclass <- subset(student,
+                     Percentage>=60 &
+                     Percentage<70)
+
+distinction <- subset(student,
+                      Percentage>=70)
+
+failed
+pass
+secondclass
+firstclass
+distinction
+(ii) Employee Information
+employee <- data.frame(
+ EmpID=c(101,102,103,104),
+ Name=c("Rahul","Priya","Amit","Sneha"),
+ Designation=c("Manager","Clerk","Engineer","HR"),
+ Salary=c(40000,25000,50000,35000)
+)
+
+subset(employee,
+       Salary>30000,
+       select=c(EmpID,Name,Salary))

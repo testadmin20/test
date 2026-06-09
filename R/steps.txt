@@ -1,0 +1,109 @@
+Steps to Run R Code in RStudio
+1. Open RStudio
+Launch RStudio from your desktop or Start Menu.
+You will see four panes:
+Source Editor (top-left)
+Console (bottom-left)
+Environment/History (top-right)
+Files/Plots/Packages/Help (bottom-right)
+2. Create a New R Script
+Click File → New File → R Script
+A new script window will open.
+3. Write or Paste the R Code
+
+Example:
+
+x <- 10
+y <- 20
+
+sum <- x + y
+
+print(sum)
+4. Save the Script
+Press Ctrl + S
+
+Give a filename such as:
+
+practical13.R
+5. Run the Code
+Method 1: Run Selected Line(s)
+Place the cursor on a line.
+Press Ctrl + Enter
+The line executes in the Console.
+Method 2: Run Entire Script
+Click Source button at the top-right of the script editor.
+
+Or press:
+
+Ctrl + Shift + Enter
+6. View Output
+
+The results will appear in the Console pane.
+
+Example:
+
+> print(sum)
+[1] 30
+Running Practical 13(i)
+
+Paste:
+
+x <- 10
+y <- 20
+z <- 30
+
+ls()
+
+rm(y)
+
+ls()
+
+getwd()
+
+save(x,z,file="mydata.RData")
+
+rm(list=ls())
+
+load("mydata.RData")
+
+ls()
+
+Press Source.
+
+Output appears in Console.
+
+Running Practical 14 (CSV File)
+student <- data.frame(
+  RollNo=c(1,2,3),
+  Name=c("Rahul","Priya","Amit"),
+  Percentage=c(85,90,75)
+)
+
+write.csv(student,"student.csv",row.names=FALSE)
+
+data <- read.csv("student.csv")
+
+print(data)
+
+After execution:
+
+student.csv will be created in the current working directory.
+
+Check location using:
+
+getwd()
+
+Example output:
+
+[1] "C:/Users/Rajvardhan/Documents"
+Installing Required Package for Practical 19
+
+Before using melt() and dcast():
+
+install.packages("reshape2")
+
+Load package:
+
+library(reshape2)
+
+Run only once for installation. After that, use library(reshape2) whenever needed.

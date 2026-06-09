@@ -1,0 +1,63 @@
+13. R Workspace Functions and Student Information
+(i) Demonstrate ls(), rm(), getwd(), save(), load()
+# Create variables
+x <- 10
+y <- 20
+z <- 30
+
+# Display objects in workspace
+ls()
+
+# Remove variable y
+rm(y)
+
+# Display remaining objects
+ls()
+
+# Display current working directory
+getwd()
+
+# Save objects into file
+save(x, z, file="mydata.RData")
+
+# Remove all objects
+rm(list=ls())
+
+# Load saved objects
+load("mydata.RData")
+
+# Display loaded objects
+ls()
+(ii) Student Information
+rollno <- 101
+name <- "Rahul"
+
+s1 <- 75
+s2 <- 80
+s3 <- 85
+s4 <- 70
+s5 <- 90
+
+total <- s1+s2+s3+s4+s5
+percentage <- total/5
+
+cat("Roll No:",rollno,"\n")
+cat("Name:",name,"\n")
+cat("Total Marks:",total,"\n")
+cat("Percentage:",percentage,"\n")
+(iii) Built-in Dataset
+# List built-in datasets
+data()
+
+# Load iris dataset
+data(iris)
+
+# Summary
+summary(iris)
+
+# Plot
+plot(iris$Sepal.Length,
+     iris$Petal.Length,
+     main="Iris Dataset",
+     xlab="Sepal Length",
+     ylab="Petal Length")

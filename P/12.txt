@@ -1,0 +1,61 @@
+12. Pig Script – Sample 20% Records and Split Dataset
+Hive Table
+CREATE DATABASE Student_DB;
+USE Student_DB;
+
+CREATE TABLE result_info(
+    exam_no INT,
+    name STRING,
+    percentage FLOAT
+);
+
+INSERT INTO result_info VALUES
+(101,'Rahul',85),
+(102,'Priya',78),
+(103,'Amit',92),
+(104,'Sneha',65),
+(105,'Kiran',58),
+(106,'Pooja',95),
+(107,'Rohit',81),
+(108,'Neha',45),
+(109,'Vikas',89),
+(110,'Anjali',72);
+Load Data
+result = LOAD '/user/hadoop/result_info.txt'
+USING PigStorage(',')
+AS (
+    exam_no:int,
+    name:chararray,
+    percentage:float
+);
+Randomly Sample 20% Records
+sample_data = SAMPLE result 0.2;
+
+DUMP sample_data;
+Divide Dataset Based on Percentage
+Students with Percentage ≥ 60
+pass_students = FILTER result BY percentage >= 60;
+
+DUMP pass_students;
+Students with Percentage < 60
+fail_students = FILTER result BY percentage < 60;
+
+DUMP fail_students;
+Complete Pig Script
+result = LOAD '/user/hadoop/result_info.txt'
+USING PigStorage(',')
+AS (
+    exam_no:int,
+    name:chararray,
+    percentage:float
+);
+
+sample_data = SAMPLE result 0.2;
+
+pass_students = FILTER result BY percentage >= 60;
+
+fail_students = FILTER result BY percentage < 60;
+
+DUMP sample_data;
+DUMP pass_students;
+DUMP fail_students;

@@ -1,0 +1,21 @@
+18. Sorting Data Frames
+(i) Employee Salary Ascending
+employee <- data.frame(
+ EmpID=c(101,102,103,104),
+ Name=c("Rahul","Priya","Amit","Sneha"),
+ Salary=c(45000,30000,55000,35000)
+)
+
+employee
+
+employee[order(employee$Salary),]
+(ii) Student Division Ascending and Percentage Descending
+student <- data.frame(
+ RollNo=c(1,2,3,4,5),
+ Name=c("A","B","C","D","E"),
+ Division=c("B","A","A","B","A"),
+ Percentage=c(75,90,80,60,85)
+)
+
+student[order(student$Division,
+              -student$Percentage),]

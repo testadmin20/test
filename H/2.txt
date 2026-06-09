@@ -1,0 +1,25 @@
+CREATE DATABASE Student_DB;
+
+USE Student_DB;
+
+CREATE TABLE student (
+    division STRING,
+    roll_no INT,
+    sname STRING
+)
+PARTITIONED BY (class STRING);
+
+DESCRIBE student;
+
+ALTER TABLE student
+CHANGE sname student_name STRING;
+
+ALTER TABLE student
+ADD COLUMNS (
+    percentage FLOAT
+);
+
+ALTER TABLE student
+RENAME TO student_new;
+
+DROP TABLE student_new;

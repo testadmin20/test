@@ -1,0 +1,80 @@
+i. Create a database Employee_DB and table employee (Hive)
+CREATE DATABASE Employee_DB;
+USE Employee_DB;
+
+CREATE TABLE employee (
+    empid INT,
+    ename STRING,
+    department STRING,
+    salary INT
+);
+ii. Insert ten records into employee table
+INSERT INTO employee VALUES
+(101,'Rahul','Sales',25000),
+(102,'Priya','IT',45000),
+(103,'Amit','Finance',18000),
+(104,'Sneha','Sales',30000),
+(105,'Kiran','HR',22000),
+(106,'Pooja','IT',50000),
+(107,'Rohit','Sales',27000),
+(108,'Neha','Finance',19000),
+(109,'Vikas','HR',35000),
+(110,'Anjali','IT',40000);
+
+Assume the data is stored in HDFS file:
+
+/user/hadoop/employee_data.txt
+iii. Load employee data from HDFS
+employee = LOAD '/user/hadoop/employee_data.txt'
+USING PigStorage(',')
+AS (
+    empid:int,
+    ename:chararray,
+    department:chararray,
+    salary:int
+);
+iv. Group the employee dataset by department and display the output
+grouped_emp = GROUP employee BY department;
+
+DUMP grouped_emp;
+
+Sample Output:
+
+(Sales,{(101,Rahul,Sales,25000),(104,Sneha,Sales,30000),(107,Rohit,Sales,27000)})
+(IT,{(102,Priya,IT,45000),(106,Pooja,IT,50000),(110,Anjali,IT,40000)})
+(Finance,{(103,Amit,Finance,18000),(108,Neha,Finance,19000)})
+(HR,{(105,Kiran,HR,22000),(109,Vikas,HR,35000)})
+v. Sort the employee dataset based on salary in descending order
+sorted_emp = ORDER employee BY salary DESC;
+
+DUMP sorted_emp;
+
+Sample Output:
+
+(106,Pooja,IT,50000)
+(102,Priya,IT,45000)
+(110,Anjali,IT,40000)
+(109,Vikas,HR,35000)
+(104,Sneha,Sales,30000)
+(107,Rohit,Sales,27000)
+(101,Rahul,Sales,25000)
+(105,Kiran,HR,22000)
+(108,Neha,Finance,19000)
+(103,Amit,Finance,18000)
+Complete Pig Script
+employee = LOAD '/user/hadoop/employee_data.txt'
+USING PigStorage(',')
+AS (
+    empid:int,
+    ename:chararray,
+    department:chararray,
+    salary:int
+);
+
+grouped_emp = GROUP employee BY department;
+
+DUMP grouped_emp;
+
+sorted_emp = ORDER employee BY salary DESC;
+
+DUMP sorted_emp;

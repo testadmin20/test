@@ -1,0 +1,102 @@
+i. Create a database named Employee_DB
+
+In Hive (to store employee data):
+
+CREATE DATABASE Employee_DB;
+USE Employee_DB;
+
+CREATE TABLE employee (
+    empid INT,
+    ename STRING,
+    department STRING,
+    salary INT
+);
+ii. Insert ten records into employee table
+INSERT INTO employee VALUES
+(101,'Rahul','Sales',25000),
+(102,'Priya','IT',45000),
+(103,'Amit','Finance',18000),
+(104,'Sneha','Sales',30000),
+(105,'Kiran','HR',22000),
+(106,'Pooja','IT',50000),
+(107,'Rohit','Sales',27000),
+(108,'Neha','Finance',19000),
+(109,'Vikas','HR',35000),
+(110,'Anjali','IT',40000);
+
+Export or store this data in HDFS as:
+
+101,Rahul,Sales,25000
+102,Priya,IT,45000
+103,Amit,Finance,18000
+104,Sneha,Sales,30000
+105,Kiran,HR,22000
+106,Pooja,IT,50000
+107,Rohit,Sales,27000
+108,Neha,Finance,19000
+109,Vikas,HR,35000
+110,Anjali,IT,40000
+
+Assume file path:
+
+/user/hadoop/employee_data.txt
+iii. Load employee data from HDFS
+employee = LOAD '/user/hadoop/employee_data.txt'
+USING PigStorage(',')
+AS (
+    empid:int,
+    ename:chararray,
+    department:chararray,
+    salary:int
+);
+iv. Use FOREACH operator to extract empid, ename, and salary
+emp_details = FOREACH employee
+GENERATE empid, ename, salary;
+
+DUMP emp_details;
+
+Output:
+
+(101,Rahul,25000)
+(102,Priya,45000)
+(103,Amit,18000)
+(104,Sneha,30000)
+(105,Kiran,22000)
+(106,Pooja,50000)
+(107,Rohit,27000)
+(108,Neha,19000)
+(109,Vikas,35000)
+(110,Anjali,40000)
+v. Filter employees earning salary greater than 20,000
+high_salary = FILTER employee BY salary > 20000;
+
+DUMP high_salary;
+
+Output:
+
+(101,Rahul,Sales,25000)
+(102,Priya,IT,45000)
+(104,Sneha,Sales,30000)
+(105,Kiran,HR,22000)
+(106,Pooja,IT,50000)
+(107,Rohit,Sales,27000)
+(109,Vikas,HR,35000)
+(110,Anjali,IT,40000)
+Complete Pig Script
+employee = LOAD '/user/hadoop/employee_data.txt'
+USING PigStorage(',')
+AS (
+    empid:int,
+    ename:chararray,
+    department:chararray,
+    salary:int
+);
+
+emp_details = FOREACH employee
+GENERATE empid, ename, salary;
+
+DUMP emp_details;
+
+high_salary = FILTER employee BY salary > 20000;
+
+DUMP high_salary;

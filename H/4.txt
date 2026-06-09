@@ -1,0 +1,32 @@
+CREATE DATABASE Student_DB;
+
+USE Student_DB;
+
+CREATE TABLE student (
+    division STRING,
+    roll_no INT,
+    sname STRING,
+    percentage FLOAT
+)
+PARTITIONED BY (class STRING);
+
+INSERT INTO TABLE student PARTITION(class='FY')
+VALUES
+('A', 1, 'Rahul', 75.5),
+('A', 2, 'Priya', 82.0);
+
+INSERT INTO TABLE student PARTITION(class='SY')
+VALUES
+('B', 3, 'Amit', 78.5),
+('B', 4, 'Sneha', 70.0);
+
+INSERT INTO TABLE student PARTITION(class='TY')
+VALUES
+('A', 5, 'Kiran', 88.0);
+
+UPDATE student
+SET percentage = 80
+WHERE roll_no = 4;
+
+DELETE FROM student
+WHERE roll_no = 4;

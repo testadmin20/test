@@ -1,0 +1,55 @@
+9. Pig Script – Inner Join Between student_info and result_info
+Create Tables and Insert Records (Hive)
+CREATE DATABASE Student_DB;
+USE Student_DB;
+
+CREATE TABLE student_info(
+    exam_no INT,
+    name STRING,
+    class STRING,
+    department STRING
+);
+
+INSERT INTO student_info VALUES
+(101,'Rahul','TY','CSE'),
+(102,'Priya','TY','IT'),
+(103,'Amit','SY','CSE'),
+(104,'Sneha','FY','ENTC'),
+(105,'Kiran','TY','CSE');
+
+CREATE TABLE result_info(
+    exam_no INT,
+    percentage FLOAT,
+    grade STRING
+);
+
+INSERT INTO result_info VALUES
+(101,85,'A'),
+(102,78,'B'),
+(103,92,'A+'),
+(104,65,'C'),
+(105,88,'A');
+
+
+Pig Script
+student = LOAD '/user/hadoop/student_info.txt'
+USING PigStorage(',')
+AS (
+    exam_no:int,
+    name:chararray,
+    class:chararray,
+    department:chararray
+);
+
+result = LOAD '/user/hadoop/result_info.txt'
+USING PigStorage(',')
+AS (
+    exam_no:int,
+    percentage:float,
+    grade:chararray
+);
+
+joined_data = JOIN student BY exam_no,
+                   result BY exam_no;
+
+DUMP joined_data;

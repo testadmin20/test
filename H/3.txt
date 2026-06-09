@@ -1,0 +1,25 @@
+CREATE DATABASE Employee_DB;
+
+USE Employee_DB;
+
+CREATE TABLE employee (
+    empid INT,
+    ename STRING,
+    designation STRING,
+    department STRING,
+    salary DOUBLE
+);
+
+INSERT INTO employee VALUES
+(101, 'Rahul', 'Manager', 'HR', 35000),
+(102, 'Priya', 'Developer', 'IT', 45000),
+(103, 'Amit', 'Analyst', 'Finance', 40000),
+(104, 'Sneha', 'Tester', 'IT', 30000),
+(105, 'Kiran', 'Executive', 'Sales', 25000);
+
+UPDATE employee
+SET salary = 40000
+WHERE empid = 101;
+
+DELETE FROM employee
+WHERE empid = 101;

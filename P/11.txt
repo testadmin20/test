@@ -1,0 +1,40 @@
+11. Pig Script – Find Top Three Rankers
+Hive Table
+CREATE DATABASE Student_DB;
+USE Student_DB;
+
+CREATE TABLE result_info(
+    exam_no INT,
+    name STRING,
+    percentage FLOAT
+);
+
+INSERT INTO result_info VALUES
+(101,'Rahul',85),
+(102,'Priya',78),
+(103,'Amit',92),
+(104,'Sneha',65),
+(105,'Kiran',88),
+(106,'Pooja',95),
+(107,'Rohit',81),
+(108,'Neha',75),
+(109,'Vikas',89),
+(110,'Anjali',72);
+Pig Script
+result = LOAD '/user/hadoop/result_info.txt'
+USING PigStorage(',')
+AS (
+    exam_no:int,
+    name:chararray,
+    percentage:float
+);
+
+sorted_result = ORDER result BY percentage DESC;
+
+top_three = LIMIT sorted_result 3;
+
+DUMP top_three;
+Expected Output
+(106,Pooja,95)
+(103,Amit,92)
+(109,Vikas,89)

@@ -1,0 +1,40 @@
+1. Write the Hive Commands for: 
+Create a database named Employee_DB 
+
+#CREATE DATABASE Employee_DB;
+USE Employee_DB;
+
+Create a table employee with columns (empid, ename, designation, department) 
+partitioned by department 
+
+#CREATE TABLE employee (
+    empid INT,
+    ename STRING,
+    designation STRING
+)
+PARTITIONED BY (department STRING);
+
+Show the structure of employee table 
+
+#DESCRIBE employee;
+
+Modify the name of column ename to emp_name 
+
+ALTER TABLE employee
+CHANGE ename emp_name STRING;
+
+Add the column salary 
+
+ALTER TABLE employee
+ADD COLUMNS (
+    salary DOUBLE
+);
+
+Rename table to employee_new 
+
+ALTER TABLE employee
+RENAME TO employee_new;
+
+Delete a table employee_new 
+
+

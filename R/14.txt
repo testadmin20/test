@@ -1,0 +1,23 @@
+14. Reading and Exporting CSV Files
+(i) Create CSV and Read It
+student <- data.frame(
+  RollNo=c(1,2,3,4,5),
+  Name=c("A","B","C","D","E"),
+  Percentage=c(75,82,60,55,90)
+)
+
+write.csv(student,"student.csv",row.names=FALSE)
+
+data <- read.csv("student.csv")
+
+print(data)
+(ii) Create Data in R and Store into CSV
+student <- data.frame(
+  RollNo=c(101,102,103),
+  Name=c("Rahul","Priya","Amit"),
+  Percentage=c(85,90,75)
+)
+
+write.csv(student,"studentinfo.csv",row.names=FALSE)
+
+cat("CSV File Created Successfully")

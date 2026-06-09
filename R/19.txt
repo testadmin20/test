@@ -1,0 +1,29 @@
+19. melt() and dcast()
+library(reshape2)
+
+student <- data.frame(
+ RollNo=c(1,2,3),
+ Name=c("A","B","C"),
+ S1=c(70,80,90),
+ S2=c(75,85,95),
+ S3=c(65,75,85)
+)
+
+student
+(ii) melt()
+student_long <- melt(
+ student,
+ id.vars=c("RollNo","Name"),
+ variable.name="Subject",
+ value.name="Marks"
+)
+
+student_long
+(iii) dcast()
+student_wide <- dcast(
+ student_long,
+ RollNo+Name~Subject,
+ value.var="Marks"
+)
+
+student_wide

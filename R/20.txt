@@ -1,0 +1,21 @@
+20. Employee Data Frame Operations
+employee <- data.frame(
+ EmpID=101:110,
+ Name=c("A","B","C","D","E",
+        "F","G","H","I","J"),
+ Salary=c(25000,30000,35000,40000,
+          45000,50000,55000,
+          60000,65000,70000)
+)
+(i) Display All Records
+employee
+(ii) First 3 Rows
+head(employee,3)
+(iii) Last 3 Rows
+tail(employee,3)
+(iv) Only Second Column
+employee[,2]
+
+# OR
+
+employee$Name

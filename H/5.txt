@@ -1,0 +1,38 @@
+CREATE DATABASE Employee_DB;
+
+USE Employee_DB;
+
+CREATE TABLE employee (
+    empid INT,
+    ename STRING,
+    designation STRING,
+    department STRING,
+    salary DOUBLE
+);
+
+INSERT INTO employee VALUES
+(101, 'Rahul', 'Manager', 'Sales', 35000),
+(102, 'Priya', 'Developer', 'IT', 45000),
+(103, 'Amit', 'Analyst', 'Finance', 28000),
+(104, 'Sneha', 'Executive', 'Sales', 22000),
+(105, 'Kiran', 'Tester', 'IT', 18000),
+(106, 'Pooja', 'Manager', 'HR', 30000),
+(107, 'Rohit', 'Executive', 'Sales', 25000),
+(108, 'Neha', 'Analyst', 'Finance', 27000),
+(109, 'Vikas', 'Developer', 'IT', 40000),
+(110, 'Anjali', 'HR Executive', 'HR', 19000);
+
+SELECT *
+FROM employee
+WHERE salary > 20000
+AND department = 'Sales';
+
+SELECT department,
+       AVG(salary) AS average_salary
+FROM employee
+GROUP BY department;
+
+SELECT department
+FROM employee
+GROUP BY department
+HAVING AVG(salary) > 20000;

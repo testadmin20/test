@@ -1,0 +1,38 @@
+17. cbind() and rbind()
+(i) cbind()
+Details <- data.frame(
+ RollNo=c(1,2,3),
+ Name=c("A","B","C"),
+ Class=c("TY","SY","FY")
+)
+
+Marks <- data.frame(
+ RollNo=c(1,2,3),
+ Name=c("A","B","C"),
+ Total=c(450,420,390),
+ Percentage=c(90,84,78)
+)
+
+result <- cbind(
+ Details[,1:3],
+ Marks[,3:4]
+)
+
+result
+(ii) rbind()
+sales_dept <- data.frame(
+ EmpID=c(101,102),
+ Name=c("Rahul","Priya")
+)
+
+finance_dept <- data.frame(
+ EmpID=c(103,104),
+ Name=c("Amit","Sneha")
+)
+
+result <- rbind(
+ sales_dept,
+ finance_dept
+)
+
+result
